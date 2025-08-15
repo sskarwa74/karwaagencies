@@ -1,0 +1,673 @@
+<!--
+  AI Agency - Premium Single-Page Website
+
+  This document defines a modern, responsive single page website for an AI agency
+  that sells AI Systems, Full‑Stack Applications, AI Chatbots, Voice Assistants,
+  Workflow Automations and AI Consulting. The layout uses semantic HTML and
+  lightweight, custom CSS to achieve a high‑end look and feel without relying on
+  external frameworks or fonts. Colors and spacing are defined using CSS
+  variables for easy customization. The page is divided into clear sections
+  corresponding to the recommended structure: hero, about, services, case
+  studies, process, testimonials, pricing, contact and footer. Each section
+  includes concise copy and placeholder elements to be populated with real
+  content.
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Agency – Intelligent Solutions for Tomorrow</title>
+    <style>
+      /* Root variables define the color palette used throughout the site. 
+         Adjust these values to customize the look and feel. */
+      :root {
+        --color-bg-dark: #0a0f24;
+        --color-bg-light: #101c3b;
+        --color-primary: #6b5b95;
+        --color-secondary: #4e3a87;
+        --color-accent: #8f7dba;
+        --color-text-light: #f5f5fa;
+        --color-text-muted: #a1a8ce;
+        --section-padding: 4rem 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--color-text-light);
+        background: var(--color-bg-dark);
+        scroll-behavior: smooth;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-weight: 600;
+        margin-top: 0;
+        margin-bottom: 0.5rem;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* Utility classes */
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.75rem 2rem;
+        border-radius: 30px;
+        background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+        color: var(--color-text-light);
+        font-weight: 600;
+        transition: background 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+      }
+
+      .section {
+        padding: var(--section-padding);
+      }
+
+      .section-light {
+        background: var(--color-bg-light);
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      /* Header & Hero */
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1rem 0;
+        background: rgba(10, 15, 36, 0.85);
+        backdrop-filter: blur(5px);
+        z-index: 1000;
+      }
+
+      header .nav-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      nav li {
+        margin-left: 1.5rem;
+      }
+
+      nav a {
+        font-size: 0.9rem;
+        color: var(--color-text-muted);
+        transition: color 0.3s;
+      }
+
+      nav a:hover {
+        color: var(--color-text-light);
+      }
+
+      .logo {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--color-text-light);
+        letter-spacing: 1px;
+      }
+
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        background: linear-gradient(150deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+        text-align: center;
+        color: var(--color-text-light);
+        padding-top: 4rem; /* account for fixed header */
+      }
+
+      .hero .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        color: var(--color-text-muted);
+      }
+
+      /* About Section */
+      .about-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .about-grid img {
+        flex: 1 1 300px;
+        max-width: 100%;
+        border-radius: 12px;
+      }
+
+      .about-grid .about-text {
+        flex: 1 1 300px;
+      }
+
+      .about-grid h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+
+      .about-grid p {
+        color: var(--color-text-muted);
+      }
+
+      /* Services Section */
+      .services {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .service-card {
+        background: var(--color-bg-dark);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 2rem;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      .service-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        color: var(--color-accent);
+      }
+
+      .service-title {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .service-description {
+        color: var(--color-text-muted);
+        font-size: 0.95rem;
+      }
+
+      /* Case Studies Section */
+      .cases {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .case-card {
+        background: var(--color-bg-dark);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 2rem;
+      }
+
+      .case-card h3 {
+        margin-bottom: 0.75rem;
+      }
+
+      .case-card p {
+        color: var(--color-text-muted);
+        font-size: 0.95rem;
+      }
+
+      /* Process Section */
+      .process-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2rem;
+        counter-reset: step;
+      }
+
+      .process-step {
+        background: var(--color-bg-dark);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 2rem;
+        position: relative;
+      }
+
+      .process-step::before {
+        counter-increment: step;
+        content: counter(step);
+        position: absolute;
+        top: -1rem;
+        left: -1rem;
+        width: 3rem;
+        height: 3rem;
+        background: var(--color-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+      }
+
+      .process-step h4 {
+        margin-top: 0;
+        margin-bottom: 0.5rem;
+      }
+
+      .process-step p {
+        color: var(--color-text-muted);
+        font-size: 0.9rem;
+      }
+
+      /* Testimonials Section */
+      .testimonials {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .testimonial {
+        background: var(--color-bg-dark);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 2rem;
+        position: relative;
+      }
+
+      .testimonial p {
+        font-style: italic;
+        color: var(--color-text-muted);
+        margin-bottom: 1rem;
+      }
+
+      .testimonial .author {
+        font-weight: bold;
+      }
+
+      /* Pricing Section */
+      .pricing {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 2rem;
+      }
+
+      .price-card {
+        background: var(--color-bg-dark);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 2.5rem 2rem;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .price-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      .price-card h3 {
+        margin-bottom: 0.5rem;
+      }
+
+      .price-card .price {
+        font-size: 2rem;
+        font-weight: bold;
+        margin: 1rem 0;
+        color: var(--color-accent);
+      }
+
+      .price-card ul {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0 2rem;
+      }
+
+      .price-card li {
+        margin-bottom: 0.5rem;
+        color: var(--color-text-muted);
+      }
+
+      .price-card .btn {
+        margin-top: 1rem;
+      }
+
+      /* Contact Section */
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .contact-form input,
+      .contact-form select,
+      .contact-form textarea {
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: var(--color-bg-dark);
+        color: var(--color-text-light);
+        font-size: 1rem;
+      }
+
+      .contact-form textarea {
+        resize: vertical;
+        min-height: 150px;
+      }
+
+      .contact-form button {
+        align-self: flex-start;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--color-bg-light);
+        padding: 2rem 0;
+        text-align: center;
+      }
+
+      footer p {
+        margin: 0.25rem 0;
+        color: var(--color-text-muted);
+        font-size: 0.85rem;
+      }
+
+      /* Responsive typography */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.25rem;
+        }
+        .hero p {
+          font-size: 1rem;
+        }
+        header .nav-container {
+          flex-direction: column;
+        }
+        nav ul {
+          margin-top: 0.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Fixed navigation header -->
+    <header>
+      <div class="container nav-container">
+        <div class="logo">AI Agency</div>
+        <nav>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#cases">Case Studies</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <h1>AI Solutions That Redefine What's Possible</h1>
+        <p>From intelligent chatbots to full‑stack AI systems – we build the future for you.</p>
+        <div>
+          <a href="#contact" class="btn">Book a Consultation</a>
+          <a href="#services" class="btn" style="margin-left: 1rem;">View Solutions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-light" id="about">
+      <div class="container about-grid">
+        <div class="about-text">
+          <h2>About Us</h2>
+          <p>
+            We are a team of seasoned technologists and strategists dedicated to harnessing
+            artificial intelligence to solve real‑world problems. Our mission is to empower
+            organizations of all sizes with intelligent tools that drive growth,
+            improve customer experiences and automate complex workflows. With years of
+            experience and a passion for innovation, we are your trusted partner on
+            the journey to AI‑driven transformation.
+          </p>
+        </div>
+        <img src="./7383cac8-8fe2-4003-a452-71cffd68a04d.png" alt="Abstract AI illustration" />
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <h2 class="text-center">Our Services</h2>
+        <p class="text-center" style="color: var(--color-text-muted); margin-bottom: 3rem;">
+          Unlock the potential of AI with our comprehensive suite of offerings.
+        </p>
+        <div class="services">
+          <div class="service-card">
+            <div class="service-icon">🤖</div>
+            <div class="service-title">AI Systems</div>
+            <div class="service-description">Enterprise‑grade intelligent solutions that integrate seamlessly with your existing infrastructure.</div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🧩</div>
+            <div class="service-title">Full‑Stack Applications</div>
+            <div class="service-description">Custom applications powered by AI, from user interface to backend logic.</div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">💬</div>
+            <div class="service-title">AI Chatbots</div>
+            <div class="service-description">Smart conversational assistants that delight customers and reduce support costs.</div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🎙️</div>
+            <div class="service-title">Voice Assistants</div>
+            <div class="service-description">Voice‑powered tools that streamline interactions and improve accessibility.</div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">⚙️</div>
+            <div class="service-title">Workflow Automations</div>
+            <div class="service-description">Transform manual processes into intelligent workflows that save time and resources.</div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">📊</div>
+            <div class="service-title">AI Consulting</div>
+            <div class="service-description">Expert guidance to help you adopt AI strategically and effectively.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section class="section section-light" id="cases">
+      <div class="container">
+          <h2 class="text-center">Case Studies</h2>
+          <p class="text-center" style="color: var(--color-text-muted); margin-bottom: 3rem;">
+            See how we've helped our clients achieve remarkable results.
+          </p>
+          <div class="cases">
+            <div class="case-card">
+              <h3>Intelligent Customer Support</h3>
+              <p>We developed a conversational AI chatbot for a global retail chain that reduced customer wait times by 70%, boosting satisfaction and loyalty.</p>
+            </div>
+            <div class="case-card">
+              <h3>Automation at Scale</h3>
+              <p>By automating data entry and document processing, we helped a financial services firm save thousands of hours annually and eliminate costly errors.</p>
+            </div>
+            <div class="case-card">
+              <h3>Personalized Learning</h3>
+              <p>An adaptive education platform we built tailored content to individual learners, improving completion rates by 50% and engagement by 30%.</p>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section" id="process">
+      <div class="container">
+        <h2 class="text-center">Our Process</h2>
+        <p class="text-center" style="color: var(--color-text-muted); margin-bottom: 3rem;">
+          We guide you from conception to deployment in four straightforward steps.
+        </p>
+        <div class="process-steps">
+          <div class="process-step">
+            <h4>Discover</h4>
+            <p>We begin by understanding your challenges, goals and existing workflows.</p>
+          </div>
+          <div class="process-step">
+            <h4>Design</h4>
+            <p>Our team creates a tailored solution architecture and user experience blueprint.</p>
+          </div>
+          <div class="process-step">
+            <h4>Develop</h4>
+            <p>We build and integrate your AI solution using best‑in‑class technologies.</p>
+          </div>
+          <div class="process-step">
+            <h4>Deploy</h4>
+            <p>After rigorous testing, we launch your solution and train your team for success.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section section-light" id="testimonials">
+      <div class="container">
+        <h2 class="text-center">What Our Clients Say</h2>
+        <p class="text-center" style="color: var(--color-text-muted); margin-bottom: 3rem;">
+          Hear firsthand from organizations who have partnered with us.
+        </p>
+        <div class="testimonials">
+          <div class="testimonial">
+            <p>“AI Agency transformed our customer service operations. The chatbot they built exceeded our expectations and continues to improve with time.”</p>
+            <div class="author">— Julia K., Retail Manager</div>
+          </div>
+          <div class="testimonial">
+            <p>“The team’s technical expertise and strategic insight helped us automate complex processes. We now operate more efficiently than ever.”</p>
+            <div class="author">— Michael T., Finance Director</div>
+          </div>
+          <div class="testimonial">
+            <p>“Their holistic approach to AI development ensured our project delivered real business value. Highly recommend their consulting services.”</p>
+            <div class="author">— Sarah L., CEO</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <h2 class="text-center">Pricing Packages</h2>
+        <p class="text-center" style="color: var(--color-text-muted); margin-bottom: 3rem;">
+          Flexible options designed to meet your needs and maximize ROI.
+        </p>
+        <div class="pricing">
+          <div class="price-card">
+            <h3>Starter</h3>
+            <div class="price">£5,000+</div>
+            <ul>
+              <li>Basic AI chatbot</li>
+              <li>Single workflow automation</li>
+              <li>Email support</li>
+            </ul>
+            <button class="btn">Get Started</button>
+          </div>
+          <div class="price-card">
+            <h3>Professional</h3>
+            <div class="price">£10,000+</div>
+            <ul>
+              <li>Custom AI system</li>
+              <li>Full‑stack application</li>
+              <li>Priority support</li>
+            </ul>
+            <button class="btn">Select Plan</button>
+          </div>
+          <div class="price-card">
+            <h3>Enterprise</h3>
+            <div class="price">£25,000+</div>
+            <ul>
+              <li>End‑to‑end automation</li>
+              <li>Dedicated AI consultant</li>
+              <li>24/7 premium support</li>
+            </ul>
+            <button class="btn">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-light" id="contact">
+      <div class="container">
+        <h2 class="text-center">Get In Touch</h2>
+        <p class="text-center" style="color: var(--color-text-muted); margin-bottom: 3rem;">
+          Ready to embark on your AI journey? Fill out the form below and we will
+          get back to you shortly.
+        </p>
+        <form class="contact-form" action="#" method="post">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Email Address" required />
+          <select name="project-type" required>
+            <option value="">Select Project Type</option>
+            <option value="ai-system">AI System</option>
+            <option value="full-stack">Full‑Stack Application</option>
+            <option value="chatbot">AI Chatbot</option>
+            <option value="voice-assistant">Voice Assistant</option>
+            <option value="automation">Workflow Automation</option>
+            <option value="consulting">AI Consulting</option>
+          </select>
+          <textarea name="message" placeholder="Tell us about your project" required></textarea>
+          <button type="submit" class="btn">Submit Inquiry</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 AI Agency. All rights reserved.</p>
+        <p>Portsmouth, United Kingdom</p>
+      </div>
+    </footer>
+
+  </body>
+</html>
